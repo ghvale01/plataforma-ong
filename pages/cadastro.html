@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Conexão Rural — Cadastro</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- header (mesmo padrão) -->
+  <header class="site-header"><div class="container header-inner">
+    <a href="index.html" class="brand"><img src="assets/img/logo.png" alt="Logo" width="140"></a>
+    <nav class="main-nav"><button id="hamburger3" class="hamburger">☰</button>
+      <ul id="menu3" class="menu"><li><a href="index.html">Início</a></li><li><a href="projetos.html">Projetos</a></li><li><a href="cadastro.html" class="active">Cadastro</a></li></ul>
+    </nav>
+  </div></header>
+
+  <main>
+    <section class="cadastro">
+  <h2>Cadastro</h2>
+  <form id="cadastroForm">
+    <label>Nome:</label>
+    <input type="text" id="nome" required>
+
+    <label>Email:</label>
+    <input type="email" id="email" required>
+
+    <label>Telefone:</label>
+    <input type="text" id="telefone" placeholder="(00) 00000-0000" required>
+
+    <button type="submit">Cadastrar</button>
+  </form>
+</section>
+
+  </main>
+
+  <footer class="site-footer"><div class="container"><p>© <span id="year3"></span> Conexão Rural</p></div></footer>
+
+  <script src="js/masks.js"></script>
+  <script src="js/form.js"></script>
+  <scrip src="js/script.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/router.js"></script>
+  <script>document.getElementById('year3').textContent = new Date().getFullYear();</script>
+</body>
+</html>

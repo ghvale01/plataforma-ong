@@ -1,5 +1,5 @@
-// js/masks.js
-(function(){
+// masks.js
+export function initMasks() {
   function onlyDigits(v){ return v.replace(/\D/g,''); }
   function cpfMask(v){
     v = onlyDigits(v).slice(0,11);
@@ -20,31 +20,29 @@
     return v;
   }
 
-  document.addEventListener('DOMContentLoaded', function(){
-    const cpf = document.getElementById('cpf');
-    const tel = document.getElementById('telefone');
-    const cep = document.getElementById('cep');
+  const cpf = document.getElementById('cpf');
+  const tel = document.getElementById('telefone');
+  const cep = document.getElementById('cep');
 
-    if(cpf){
-      cpf.addEventListener('input', e => {
-        const old = cpf.value;
-        cpf.value = cpfMask(cpf.value);
-        if(old !== cpf.value) cpf.setSelectionRange(cpf.value.length, cpf.value.length);
-      });
-    }
-    if(tel){
-      tel.addEventListener('input', e => {
-        const old = tel.value;
-        tel.value = phoneMask(tel.value);
-        if(old !== tel.value) tel.setSelectionRange(tel.value.length, tel.value.length);
-      });
-    }
-    if(cep){
-      cep.addEventListener('input', e => {
-        const old = cep.value;
-        cep.value = cepMask(cep.value);
-        if(old !== cep.value) cep.setSelectionRange(cep.value.length, cep.value.length);
-      });
-    }
-  });
-})();
+  if (cpf) {
+    cpf.addEventListener('input', () => {
+      const old = cpf.value;
+      cpf.value = cpfMask(cpf.value);
+      if(old !== cpf.value) cpf.setSelectionRange(cpf.value.length, cpf.value.length);
+    });
+  }
+  if (tel) {
+    tel.addEventListener('input', () => {
+      const old = tel.value;
+      tel.value = phoneMask(tel.value);
+      if(old !== tel.value) tel.setSelectionRange(tel.value.length, tel.value.length);
+    });
+  }
+  if (cep) {
+    cep.addEventListener('input', () => {
+      const old = cep.value;
+      cep.value = cepMask(cep.value);
+      if(old !== cep.value) cep.setSelectionRange(cep.value.length, cep.value.length);
+    });
+  }
+}
